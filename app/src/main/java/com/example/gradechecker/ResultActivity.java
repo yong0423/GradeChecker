@@ -16,7 +16,7 @@ public class ResultActivity extends AppCompatActivity {
     public static final String EXTRA_GRADE = "com.example.gradechecker.GRADE";
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {git
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_result);

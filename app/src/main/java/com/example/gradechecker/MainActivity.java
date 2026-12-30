@@ -1,5 +1,6 @@
 package com.example.gradechecker;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -45,7 +46,14 @@ public class MainActivity extends AppCompatActivity {
                     .setCancelable(false).show();
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 wait.dismiss();   // when the work ends
-                tvGrade.setText("Grade: " + toGrade(mark));
+                String grade = toGrade(mark);
+                tvGrade.setText("Grade: " + grade);
+                Intent intent = new Intent(MainActivity.this,
+                        ResultActivity.class);
+                intent.putExtra(ResultActivity.EXTRA_MARK, mark);
+                intent.putExtra(ResultActivity.EXTRA_GRADE, grade);
+                startActivity(intent);
+
             }, 1500);            // 1.5 seconds
         });
         Button btnClear = findViewById(R.id.btnClear);
